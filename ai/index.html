@@ -85,6 +85,18 @@
   .ai-training-summary{display:flex;flex-wrap:wrap;gap:.7rem 1.25rem;align-items:baseline;margin:-1.2rem 0 1.8rem;color:var(--muted);font-size:.84rem;line-height:1.8;}.ai-training-summary strong{color:var(--cream);font-weight:500;}.ai-training-summary time{color:var(--gold);font-size:.75rem;letter-spacing:.08em;}.ai-training-schedule{display:block;width:100%;border:1px solid var(--border);background:#07192a;}
   .training-work{margin-top:3rem;}.training-work-label{color:var(--gold);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.7rem;}.training-work-title{font-family:'Noto Serif KR',serif;color:var(--cream);font-size:1.3rem;font-weight:400;margin-bottom:1.1rem;}.training-carousel{position:relative;overflow:hidden;border:1px solid var(--border);background:var(--bg2);}.training-track{display:flex;transition:transform .45s ease;}.training-slide{flex:0 0 100%;min-width:0;}.training-slide figure{margin:0;}.training-slide img,.training-slide video{display:block;width:100%;height:min(56vw,540px);object-fit:contain;background:#070707;}.training-slide figcaption{padding:1rem 1.15rem;color:var(--muted);font-size:.76rem;line-height:1.7;}.training-slide figcaption strong{display:block;color:var(--cream);font-size:.92rem;font-weight:500;margin-bottom:.18rem;}.training-controls{display:flex;align-items:center;justify-content:flex-end;gap:.65rem;margin-top:.8rem;}.training-controls button{width:2.2rem;height:2.2rem;border:1px solid var(--border2);background:transparent;color:var(--cream);cursor:pointer;font-size:1.05rem;}.training-controls button:hover{border-color:var(--gold);color:var(--gold);}.training-count{min-width:3.2rem;text-align:center;color:var(--muted);font-size:.7rem;letter-spacing:.08em;}
 
+  /* ── AI PRODUCTION SYSTEM ── */
+  .ai-method-intro{max-width:760px;margin-top:-1.55rem;color:var(--muted);font-size:.88rem;line-height:1.95;}
+  .ai-method-principles{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.35rem 0 1.7rem;}
+  .ai-method-principles span{padding:.3rem .7rem;border:1px solid rgba(99,107,47,.35);background:rgba(99,107,47,.07);color:var(--gold-light);font-size:.68rem;letter-spacing:.04em;}
+  .ai-method-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);background:var(--border);gap:1px;}
+  .ai-method-step{min-height:205px;padding:1.45rem 1.35rem;background:var(--bg2);}
+  .ai-method-step .method-no{display:block;margin-bottom:1.7rem;color:var(--gold);font-family:'DM Serif Display',serif;font-size:.8rem;letter-spacing:.08em;}
+  .ai-method-step h3{margin:0 0 .48rem;color:var(--cream);font-family:'Noto Serif KR',serif;font-size:1.05rem;font-weight:400;line-height:1.45;}
+  .ai-method-step p{margin:0;color:var(--muted);font-size:.74rem;line-height:1.8;}
+  .ai-method-note{margin-top:1rem;padding:1.05rem 1.2rem;border-left:2px solid var(--gold);background:rgba(99,107,47,.06);color:var(--muted);font-size:.78rem;line-height:1.85;}
+  .ai-method-note strong{color:var(--cream);font-weight:500;}
+
   /* ── COMFYUI SECTION ── */
   #comfyui .poster-list{grid-template-columns:1fr;gap:8rem;}
   #comfyui .poster-img-wrap{height:auto;aspect-ratio:16/7;}
@@ -336,7 +348,7 @@
   .home-choice{display:block;padding:1.25rem 1.4rem;border:1px solid var(--border2);background:var(--bg2);color:var(--cream);text-decoration:none;transition:transform .25s,border-color .25s;}
   .home-choice:hover{transform:translateY(-4px);border-color:var(--gold);}.home-choice small{display:block;color:var(--gold);font-size:.64rem;letter-spacing:.15em;margin-bottom:.45rem;}.home-choice strong{display:block;font-family:'Noto Serif KR',serif;font-size:1.1rem;font-weight:400;}.home-choice span{display:block;margin-top:.55rem;color:var(--muted);font-size:.75rem;}
   .kocca-intro{font-size:.86rem;color:var(--muted);max-width:680px;margin-top:-1.6rem;margin-bottom:2rem;}.kocca-roles{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;}.kocca-role{padding:.28rem .58rem;border:1px solid var(--border2);font-size:.67rem;color:var(--gold);}.kocca-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:1.15rem;}.kocca-gallery figure{margin:0;cursor:zoom-in;}.kocca-gallery img{width:100%;aspect-ratio:1/.78;object-fit:cover;object-position:top;border:1px solid var(--border);display:block;}.kocca-gallery figcaption{font-size:.58rem;color:var(--muted);line-height:1.4;margin-top:.28rem;}.kocca-document{display:none;margin-top:1rem;color:var(--gold);font-size:.68rem;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid var(--gold);}body.drama-view #ppt .awards-grid.reveal{opacity:1;transform:none;}
-  @media(max-width:700px){body.home-portal nav{padding:1rem 1.25rem;}body.home-portal .nav-links li{display:none;}body.home-portal .nav-links li:nth-child(-n+3){display:block;}.home-choices,.ai-proof-grid,.ai-selected-projects{grid-template-columns:1fr;}.ai-career-summary{grid-template-columns:1fr;gap:.55rem;}.profile-info-bar{display:none;}}
+  @media(max-width:700px){body.home-portal nav{padding:1rem 1.25rem;}body.home-portal .nav-links li{display:none;}body.home-portal .nav-links li:nth-child(-n+3){display:block;}.home-choices,.ai-proof-grid,.ai-selected-projects,.ai-method-grid{grid-template-columns:1fr;}.ai-career-summary{grid-template-columns:1fr;gap:.55rem;}.profile-info-bar{display:none;}.ai-method-step{min-height:0;}}
 </style>
 <link rel="stylesheet" href="ai/print.css">
 </head>
@@ -1167,9 +1179,10 @@ aiTraining.querySelector('.training-controls button:first-child').addEventListen
 aiTraining.querySelector('.training-controls button:last-child').addEventListener('click',()=>showTrainingSlide(trainingIndex+1));
 document.addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('active'))return;if(e.key==='ArrowRight')lbMove(1);if(e.key==='ArrowLeft')lbMove(-1);if(e.key==='Escape')lbClose();});
 document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)lbClose();});
-const portfolioView='drama';
+const portfolioView='ai';
 if(portfolioView==='drama'||portfolioView==='ai'){
   const isDrama=portfolioView==='drama';
+  document.body.className=isDrama?'drama-view':'ai-view';
   document.querySelector('.hero-eyebrow').textContent='Content Planner · 기획자';
   document.querySelector('.hero-title').innerHTML='드라마 기획 경험을 바탕으로,<br>스토리를 AI 영상으로 구현하는<br>김윤경입니다.';
   document.querySelector('.hero-desc').innerHTML='미니 시리즈·미드폼·숏폼 드라마 기획·대본 개발 8편 이상,<br>KOCCA 제작지원사업 2년 연속 선정(과제책임자).';
@@ -1182,6 +1195,14 @@ if(portfolioView==='drama'||portfolioView==='ai'){
     document.querySelector('.hero-title').innerHTML='드라마 기획 경험을 바탕으로,<br>스토리를 AI 영상으로 구현하는<br>AI 콘텐츠 프로듀서 김윤경입니다.';
     document.querySelector('.hero-desc').innerHTML='기획부터 이미지·영상 생성, 음악·사운드, 편집까지<br>이야기를 일관된 영상 경험으로 완성합니다.';
     heroBadges.innerHTML='<div class="badge">STORY PLANNING 3YR 6MO</div><div class="badge">KOCCA 과제책임자 2년 연속</div>';
+    const methodDivider=document.createElement('div');
+    methodDivider.className='sd';
+    const method=document.createElement('section');
+    method.className='sw';
+    method.id='ai-method';
+    method.innerHTML='<p class="sl">AI Production System</p><h2 class="st">생성 전에, 제작 기준을 설계합니다</h2><p class="ai-method-intro">AI 영상은 한 번의 생성으로 완성하지 않습니다. 기획·연출·시각 설계·생성의 역할을 분리하고, 각 단계에서 무엇을 확정하고 무엇을 수정할지 먼저 정합니다.</p><div class="ai-method-principles"><span>대본 직접 작성</span><span>단계별 전용 협업 프롬프트</span><span>최종 연출 결정은 직접</span></div><div class="ai-method-grid reveal"><article class="ai-method-step"><span class="method-no">01</span><h3>기획</h3><p>주제·타깃·장르·러닝타임과 세계관을 공동 검토합니다. 대본은 직접 작성하고 최종 기획을 확정합니다.</p></article><article class="ai-method-step"><span class="method-no">02</span><h3>비주얼 설계</h3><p>화풍 프리셋, 캐릭터 시트, 공간 기준을 먼저 고정해 장면마다 외형과 분위기가 흔들리지 않게 합니다.</p></article><article class="ai-method-step"><span class="method-no">03</span><h3>글콘티</h3><p>컷마다 극적 목적·RT·프레이밍·카메라·편집 리듬을 설계합니다. 생성 수와 반복 구도도 분리해 관리합니다.</p></article><article class="ai-method-step"><span class="method-no">04</span><h3>그림콘티</h3><p>첫 프레임의 구도와 인물 배치, 시선·동선·카메라 움직임을 시각화해 영상 생성의 기준점으로 사용합니다.</p></article><article class="ai-method-step"><span class="method-no">05</span><h3>프롬프트 시스템</h3><p>@Element와 고정 환경을 기반으로 7단계 구조를 적용해 장면의 시간 변화와 연출 조건을 명확하게 제어합니다.</p></article><article class="ai-method-step"><span class="method-no">06</span><h3>생성 · 수정 · 편집</h3><p>생성본을 선별하고 필요한 조건만 재수정합니다. 최종적으로 편집·음향·음악을 통해 하나의 영상 경험으로 완성합니다.</p></article></div><p class="ai-method-note"><strong>AI는 각 단계의 공동 작업자입니다.</strong> 기획과 대본, 연출의 최종 결정은 직접 내리고, 다음 단계로 넘길 조건을 명확히 정한 뒤 제작합니다.</p>';
+    aiTraining.after(methodDivider,method);
+    obs.observe(method.querySelector('.reveal'));
     const credentialsDivider=document.createElement('div');
     credentialsDivider.className='sd';
     const credentials=document.createElement('section');
