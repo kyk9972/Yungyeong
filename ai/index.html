@@ -64,7 +64,12 @@
 
   /* ── POSTER LIST ── */
   .poster-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem;}
-  #aiworks .poster-list{grid-template-columns:repeat(auto-fill,minmax(480px,1fr));}
+  #aiworks .poster-list{grid-template-columns:minmax(0,1fr);}
+  #aiworks .poster-item[hidden]{display:none;}
+  #aiworks .work-controls{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem;font-size:.85rem;font-variant-numeric:tabular-nums;}
+  #aiworks .work-controls button{min-height:44px;padding:0 1rem;border:1px solid var(--border2);background:var(--bg2);color:var(--cream);font:inherit;cursor:pointer;}
+  #aiworks .work-controls button:hover{border-color:var(--gold);color:var(--gold);}
+  #aiworks .work-controls,#aiworks .poster-info-bar{touch-action:pan-y pinch-zoom;}
   #aiworks .poster-img-wrap{height:auto;aspect-ratio:16/9;}
   #aiworks .poster-img-wrap iframe{width:100%;height:100%;display:block;}
   .video-external-link{position:absolute;right:0.75rem;bottom:0.75rem;z-index:2;padding:0.42rem 0.65rem;background:rgba(24,24,22,0.82);border:1px solid rgba(255,255,255,0.38);color:var(--cream);font-size:0.68rem;letter-spacing:0.04em;text-decoration:none;}
@@ -724,6 +729,11 @@
   <h2 class="st">대표 AI 영상</h2>
   <p style="font-size:0.82rem;color:var(--muted);margin-top:-1.5rem;margin-bottom:2rem;">완성 영상과 함께, 기획 의도·연출 설계·제작 범위를 확인할 수 있습니다.</p>
 
+  <div class="work-controls">
+    <button type="button" aria-label="이전 작품">← 이전</button>
+    <span role="status" aria-atomic="true"></span>
+    <button type="button" aria-label="다음 작품">다음 →</button>
+  </div>
   <div class="poster-list reveal">
 
     <!-- AI Work: 세럼 광고 -->
@@ -1188,6 +1198,63 @@ aiTraining.id='ai-training';
 aiTraining.innerHTML='<p class="sl">AI Education</p><h2 class="st">AI 특화 콘텐츠 창작자 양성 과정</h2><div class="ai-training-summary"><time>2026.07.04 — 09.12</time><strong>2026년 AI 특화 콘텐츠 창작자 양성 지원사업 과정 수료</strong><span>한국콘텐츠진흥원 / SBS A&amp;T</span></div><img class="ai-training-schedule" src="images/ai-training-schedule.svg" alt="2026년 AI 특화 콘텐츠 창작자 양성 지원사업 1기 교육 일정"><div class="training-work"><p class="training-work-label">Training Works</p><h3 class="training-work-title">교육 실습 작업</h3><div class="training-carousel"><div class="training-track"><article class="training-slide"><figure><video controls preload="metadata"><source src="images/ai-training/shot-01.mp4" type="video/mp4"></video><figcaption><strong>AI 영상 생성 실습</strong>Kling을 활용해 제작한 짧은 영상</figcaption></figure></article><article class="training-slide"><figure><img src="images/ai-training/product-image.png" alt="리치 음료를 들고 있는 인물의 광고 이미지"><figcaption><strong>AI 광고 이미지 실습</strong>제품 연출과 인물의 표정·빛을 조합한 비주얼 제작</figcaption></figure></article><article class="training-slide"><figure><img src="images/ai-training/comfyui-workflow.png" alt="ComfyUI 이미지에서 영상 생성 워크플로우"><figcaption><strong>ComfyUI 워크플로우</strong>이미지 생성부터 영상 출력까지 연결한 실습 노드 구성</figcaption></figure></article><article class="training-slide"><figure><img src="images/ai-training/office-scene.png" alt="석양의 서울을 배경으로 한 애니메이션 스타일 인물 이미지"><figcaption><strong>AI 이미지 연출 실습</strong>도시의 시간대와 인물 감정을 장면으로 설계한 이미지 작업</figcaption></figure></article><article class="training-slide"><figure><video controls preload="metadata"><source src="images/ai-training/office-image-to-video.mp4" type="video/mp4"></video><figcaption><strong>AI 이미지-투-비디오 실습</strong>사무실 정지 이미지를 바탕으로 인물의 미세한 감정과 야경의 분위기를 영상으로 확장한 작업</figcaption></figure></article></div></div><div class="training-controls"><button type="button" aria-label="이전 교육 작업">←</button><span class="training-count">1 / 5</span><button type="button" aria-label="다음 교육 작업">→</button></div></div>';
 document.getElementById('career').after(aiTrainingDivider,aiTraining,aiDivider,aiWorks);
 const trainingTrack=aiTraining.querySelector('.training-track');
+// Keep keyboard and swipe navigation local to the featured videos.
+(() => {
+  const cards = [...aiWorks.querySelectorAll('.poster-list > .poster-item')];
+  const controls = aiWorks.querySelector('.work-controls');
+  const [prev, next] = controls.querySelectorAll('button');
+  const status = controls.querySelector('[role="status"]');
+  const sources = cards.map(card => card.querySelector('iframe').src);
+  let current = 0;
+
+  function show(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      const player = card.querySelector('iframe');
+      card.hidden = i !== current;
+      if (card.hidden) {
+        // Unload hidden YouTube players so audio cannot continue offscreen.
+        player.removeAttribute('src');
+        card.querySelectorAll('video').forEach(video => video.pause());
+        card.classList.remove('open');
+      } else if (!player.hasAttribute('src')) {
+        player.src = sources[i];
+      }
+    });
+    status.textContent = (current + 1) + ' / ' + cards.length;
+  }
+  show(0);
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  aiWorks.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        event.target.closest('video, input, textarea, select, .poster-detail') ||
+        document.getElementById('lb').classList.contains('active')) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+    if (event.target.closest('.poster-item')) next.focus({preventScroll:true});
+  });
+
+  let start;
+  aiWorks.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 && !event.target.closest('.poster-detail, a')
+      ? event.touches[0] : null;
+  }, {passive:true});
+  aiWorks.addEventListener('touchcancel', () => { start = null; });
+  aiWorks.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (event.cancelable) event.preventDefault();
+      show(current + (dx < 0 ? 1 : -1));
+    }
+  }, {passive:false});
+})();
+
 const trainingSlides=[...aiTraining.querySelectorAll('.training-slide')];
 const trainingCount=aiTraining.querySelector('.training-count');
 let trainingIndex=0;
