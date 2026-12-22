@@ -64,7 +64,15 @@
 
   /* ── POSTER LIST ── */
   .poster-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem;}
-  #aiworks .poster-list{grid-template-columns:repeat(auto-fill,minmax(min(480px,100%),1fr));}
+  :is(#projects,#aiworks) .poster-list{grid-template-columns:minmax(0,1fr);}
+  :is(#projects,#aiworks) .poster-item[hidden]{display:none;}
+  :is(#projects,#aiworks) .work-controls{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem;font-size:.85rem;font-variant-numeric:tabular-nums;}
+  :is(#projects,#aiworks) .work-controls button{min-height:44px;padding:0 1rem;border:1px solid var(--border2);background:var(--bg2);color:var(--cream);font:inherit;cursor:pointer;}
+  :is(#projects,#aiworks) .work-controls button:hover{border-color:var(--gold);color:var(--gold);}
+  :is(#projects,#aiworks) .work-controls,:is(#projects,#aiworks) .poster-header{touch-action:pan-y pinch-zoom;}
+  #projects .poster-img-wrap,#projects .poster-img-placeholder{height:clamp(300px,50vh,480px);background:var(--bg3);}
+  #projects .poster-img-wrap img{object-fit:contain;object-position:center;}
+  #projects .poster-header:hover img{transform:none;}
   #aiworks .poster-img-wrap{height:auto;aspect-ratio:16/9;}
   #aiworks .poster-img-wrap iframe{width:100%;height:100%;display:block;}
   .video-external-link{position:absolute;right:0.75rem;bottom:0.75rem;z-index:2;padding:0.42rem 0.65rem;background:rgba(24,24,22,0.82);border:1px solid rgba(255,255,255,0.38);color:var(--cream);font-size:0.68rem;letter-spacing:0.04em;text-decoration:none;}
@@ -509,6 +517,11 @@
   <h2 class="st">Projects</h2>
   <p style="font-size:0.82rem;color:var(--muted);margin-top:-1.5rem;margin-bottom:2rem;">작품을 클릭하면 상세 정보를 볼 수 있습니다.</p>
 
+  <div class="work-controls">
+    <button type="button" aria-label="이전 작품">← 이전</button>
+    <span role="status" aria-atomic="true"></span>
+    <button type="button" aria-label="다음 작품">다음 →</button>
+  </div>
   <div class="poster-list reveal">
 
     <!-- 전자두뇌 정과장 -->
@@ -780,7 +793,28 @@
   <h2 class="st">AI 영상 프로젝트</h2>
   <p style="font-size:0.82rem;color:var(--muted);margin-top:-1.5rem;margin-bottom:2rem;">완성 영상과 함께, 기획 의도·연출 설계·제작 범위를 확인할 수 있습니다.</p>
 
+  <div class="work-controls">
+    <button type="button" aria-label="이전 작품">← 이전</button>
+    <span role="status" aria-atomic="true"></span>
+    <button type="button" aria-label="다음 작품">다음 →</button>
+  </div>
   <div class="poster-list reveal">
+
+    <!-- AI Work: 세럼 광고 -->
+    <div class="poster-item" id="aiw-serum">
+      <div class="poster-header" style="cursor:default;">
+        <div class="poster-img-wrap">
+          <iframe src="https://www.youtube.com/embed/4EdcVXHrI0Y?rel=0&amp;modestbranding=1" title="세럼 광고" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;display:block;"></iframe>
+        </div>
+        <a class="video-external-link" href="https://www.youtube.com/watch?v=4EdcVXHrI0Y" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+        <div class="poster-info-bar">
+          <div class="poster-badges-row">
+            <span class="pbadge gold">AI 광고</span>
+          </div>
+          <p class="poster-name">세럼 광고</p>
+        </div>
+      </div>
+    </div>
 
     <!-- AI Work: 별종 -->
     <div class="poster-item" id="aiw-byeoljong">
@@ -1184,7 +1218,63 @@ const careerDivider=careerSection.previousElementSibling;
 selectedProjectsDivider.before(careerDivider,careerSection);
 selectedProjects.querySelector('.sl').textContent='Selected Work';
 selectedProjects.querySelector('.st').textContent='대표 프로젝트';
-selectedProjects.querySelector('.poster-list').previousElementSibling.textContent='방영·선정·개발 성과가 확인되는 프로젝트를 중심으로, 담당 범위를 정리했습니다.';
+selectedProjects.querySelector('.work-controls').previousElementSibling.textContent='방영·선정·개발 성과가 확인되는 프로젝트를 중심으로, 담당 범위를 정리했습니다.';
+// Keep keyboard and swipe navigation local to the featured videos.
+[selectedProjects, document.getElementById('aiworks')].forEach(section => {
+  const cards = [...section.querySelectorAll('.poster-list > .poster-item')];
+  const controls = section.querySelector('.work-controls');
+  const [prev, next] = controls.querySelectorAll('button');
+  const status = controls.querySelector('[role="status"]');
+  const sources = cards.map(card => card.querySelector('iframe')?.src);
+  let current = 0;
+
+  function show(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      const player = card.querySelector('iframe');
+      card.hidden = i !== current;
+      if (card.hidden) {
+        // Unload hidden YouTube players so audio cannot continue offscreen.
+        player?.removeAttribute('src');
+        card.querySelectorAll('video').forEach(video => video.pause());
+        card.classList.remove('open');
+      } else if (player && !player.hasAttribute('src')) {
+        player.src = sources[i];
+      }
+    });
+    status.textContent = (current + 1) + ' / ' + cards.length;
+  }
+  show(0);
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  section.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        event.target.closest('video, input, textarea, select, .poster-detail') ||
+        document.getElementById('lb').classList.contains('active')) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+    if (event.target.closest('.poster-item')) next.focus({preventScroll:true});
+  });
+
+  let start;
+  section.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 && !event.target.closest('.poster-detail, a')
+      ? event.touches[0] : null;
+  }, {passive:true});
+  section.addEventListener('touchcancel', () => { start = null; });
+  section.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (event.cancelable) event.preventDefault();
+      show(current + (dx < 0 ? 1 : -1));
+    }
+  }, {passive:false});
+});
 document.addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('active'))return;if(e.key==='ArrowRight')lbMove(1);if(e.key==='ArrowLeft')lbMove(-1);if(e.key==='Escape')lbClose();});
 document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)lbClose();});
 const portfolioView='drama';
