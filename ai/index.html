@@ -355,6 +355,17 @@
   .home-choice:hover{transform:translateY(-4px);border-color:var(--gold);}.home-choice small{display:block;color:var(--gold);font-size:.64rem;letter-spacing:.15em;margin-bottom:.45rem;}.home-choice strong{display:block;font-family:'Noto Serif KR',serif;font-size:1.1rem;font-weight:400;}.home-choice span{display:block;margin-top:.55rem;color:var(--muted);font-size:.75rem;}
   .kocca-intro{font-size:.86rem;color:var(--muted);max-width:680px;margin-top:-1.6rem;margin-bottom:2rem;}.kocca-roles{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;}.kocca-role{padding:.28rem .58rem;border:1px solid var(--border2);font-size:.67rem;color:var(--gold);}.kocca-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:1.15rem;}.kocca-gallery figure{margin:0;cursor:zoom-in;}.kocca-gallery img{width:100%;aspect-ratio:1/.78;object-fit:cover;object-position:top;border:1px solid var(--border);display:block;}.kocca-gallery figcaption{font-size:.58rem;color:var(--muted);line-height:1.4;margin-top:.28rem;}.kocca-document{display:none;margin-top:1rem;color:var(--gold);font-size:.68rem;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid var(--gold);}body.drama-view #ppt .awards-grid.reveal{opacity:1;transform:none;}
   @media(max-width:700px){body.home-portal nav{padding:1rem 1.25rem;}body.home-portal .nav-links li{display:none;}body.home-portal .nav-links li:nth-child(-n+3){display:block;}.home-choices,.ai-proof-grid,.ai-selected-projects,.ai-method-grid{grid-template-columns:1fr;}.ai-career-summary{grid-template-columns:1fr;gap:.55rem;}.profile-info-bar{display:none;}.ai-method-step{min-height:0;}}
+
+  /* Serum storyboard process */
+  .serum-storyboard{padding:1.6rem;border-top:1px solid var(--border);}
+  .serum-storyboard h3{font-family:'Noto Serif KR',serif;color:var(--cream);font-size:1.35rem;font-weight:400;}
+  .serum-storyboard .serum-storyboard-card{margin:0;min-width:0;}
+  .serum-storyboard-card>a{display:flex;height:330px;background:#101316;align-items:center;justify-content:center;}
+  .serum-storyboard-card>a img{width:100%;height:100%;max-height:none;object-fit:contain;}
+  .serum-image-link{display:inline-block;margin-top:.8rem;font-size:.7rem;color:var(--gold);text-underline-offset:.2em;}
+  .serum-storyboard a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+  @media(max-width:700px){.serum-storyboard{padding:1rem;}.serum-storyboard-card>a{height:auto;}.serum-storyboard-card>a img{height:auto;max-height:430px;}}
+
 </style>
 <link rel="stylesheet" href="ai/print.css">
 </head>
@@ -750,6 +761,29 @@
           <p class="poster-name">세럼 광고</p>
         </div>
       </div>
+      <section class="serum-storyboard" aria-labelledby="serum-storyboard-title">
+        <p class="sl">Storyboard Process</p>
+        <h3 id="serum-storyboard-title">콘티 제작 과정</h3>
+        <p class="making-intro">3D 구도 설정부터 선화 콘티, 영상 프롬프트, 최종 샷 리스트까지. 세럼 광고의 장면을 설계하고 구체화하는 과정입니다.</p>
+        <div class="making-board">
+          <figure class="making-card serum-storyboard-card">
+            <a href="images/serum-storyboard/01-composition.png" target="_blank" rel="noopener" aria-label="3D 구도 설정 이미지 크게 보기 (새 탭)"><img src="images/serum-storyboard/01-composition.png" alt="3D 구도 편집 화면에서 카메라와 피사체 배치를 설정하는 과정" loading="lazy" width="1349" height="1000"></a>
+            <figcaption class="making-copy"><p class="making-kicker">STEP 01</p><h4>3D 구도 설정</h4><p>카메라 각도와 초점 거리, 인물·나무의 위치를 조정해 장면의 구도를 설계합니다.</p><a class="serum-image-link" href="images/serum-storyboard/01-composition.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></figcaption>
+          </figure>
+          <figure class="making-card serum-storyboard-card">
+            <a href="images/serum-storyboard/02-storyboard.png" target="_blank" rel="noopener" aria-label="선화 콘티 확정 이미지 크게 보기 (새 탭)"><img src="images/serum-storyboard/02-storyboard.png" alt="선화 콘티와 컷별 촬영 및 연출 정보" loading="lazy" width="1421" height="882"></a>
+            <figcaption class="making-copy"><p class="making-kicker">STEP 02</p><h4>선화 콘티 확정</h4><p>구도를 선화로 확인하고, 샷 사이즈·앵글·인물 동작·카메라 움직임을 컷별 촬영·연출 정보로 정리합니다.</p><a class="serum-image-link" href="images/serum-storyboard/02-storyboard.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></figcaption>
+          </figure>
+          <figure class="making-card serum-storyboard-card">
+            <a href="images/serum-storyboard/03-prompt.png" target="_blank" rel="noopener" aria-label="영상 프롬프트 작성 이미지 크게 보기 (새 탭)"><img src="images/serum-storyboard/03-prompt.png" alt="확정 선화와 Element를 바탕으로 영상 프롬프트를 작성하는 화면" loading="lazy" width="897" height="1206"></a>
+            <figcaption class="making-copy"><p class="making-kicker">STEP 03</p><h4>영상 프롬프트 작성</h4><p>확정한 선화와 인물·공간 Element를 바탕으로 빛, 프레이밍, 동작을 구체화한 영문·국문 영상 프롬프트를 작성합니다.</p><a class="serum-image-link" href="images/serum-storyboard/03-prompt.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></figcaption>
+          </figure>
+          <figure class="making-card serum-storyboard-card">
+            <a href="images/serum-storyboard/04-shot-list.png" target="_blank" rel="noopener" aria-label="샷 리스트 완성 이미지 크게 보기 (새 탭)"><img src="images/serum-storyboard/04-shot-list.png" alt="세럼 광고의 11개 확정 컷을 모은 샷 리스트" loading="lazy" width="1074" height="1142"></a>
+            <figcaption class="making-copy"><p class="making-kicker">STEP 04</p><h4>샷 리스트 완성</h4><p>생성 이미지를 컷별로 확정하고, 샷 사이즈·카메라 움직임·길이를 함께 정리해 광고 전체의 흐름을 확인합니다.</p><a class="serum-image-link" href="images/serum-storyboard/04-shot-list.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></figcaption>
+          </figure>
+        </div>
+      </section>
     </div>
 
     <!-- AI Work: 별종 -->
@@ -1228,7 +1262,7 @@ const trainingTrack=aiTraining.querySelector('.training-track');
   next.addEventListener('click', () => show(current + 1));
   aiWorks.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        event.target.closest('video, input, textarea, select, .poster-detail') ||
+        event.target.closest('video, input, textarea, select, .poster-detail, .serum-storyboard') ||
         document.getElementById('lb').classList.contains('active')) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
@@ -1238,7 +1272,7 @@ const trainingTrack=aiTraining.querySelector('.training-track');
 
   let start;
   aiWorks.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 && !event.target.closest('.poster-detail, a')
+    start = event.touches.length === 1 && !event.target.closest('.poster-detail, .serum-storyboard, a')
       ? event.touches[0] : null;
   }, {passive:true});
   aiWorks.addEventListener('touchcancel', () => { start = null; });
